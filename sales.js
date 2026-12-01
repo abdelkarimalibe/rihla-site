@@ -50,76 +50,9 @@
     toast.t = setTimeout(function () { el.classList.remove('show'); }, 3600);
   }
 
-  /* ── Sample data: fictional restaurants, dated relative to today ── */
-  function sample() {
-    var T = today();
-    function at(n) { return addDays(T, n); }
-    function deal(id, restaurant, contact, area, stage, locations, close, last, nextStep, extra) {
-      var d = {
-        id: id, restaurant: restaurant, contact: contact,
-        email: lower(contact.split(' ')[0]) + '@' + lower(restaurant).replace(/[^a-z]/g, '').slice(0, 14) + '.example.com',
-        phone: '(718) 555-01' + id.slice(-2), area: area, stage: stage, locations: locations,
-        value: locations * SALES_MONTHLY_PRICE, close: close == null ? '' : at(close), lastTouch: at(last),
-        nextStep: nextStep, nextMeeting: '', grade: '', trialEnds: '', notes: ''
-      };
-      for (var k in extra) d[k] = extra[k];
-      return d;
-    }
-    var deals = [
-      deal('D-001', 'Saffron Lantern Grill', 'Yusuf Demir', 'Astoria, Queens', 'lead', 1, 24, -1, 'Call to book the free check'),
-      deal('D-002', 'Blue Minaret Kebab', 'Imran Sheikh', 'Jackson Heights, Queens', 'lead', 1, 28, -2, 'Call to book the free check'),
-      deal('D-003', 'Crescent & Olive', 'Layla Haddad', 'Bay Ridge, Brooklyn', 'lead', 1, 35, -6, 'Second call, no answer on the first'),
-      deal('D-004', 'Seven Spice Table', 'Omar Farouk', 'Harlem / Manhattan', 'lead', 1, 30, -3, 'Send the sample grade'),
-      deal('D-005', 'Golden Tagine Group', 'Nadia Benali', 'Bay Ridge, Brooklyn', 'lead', 3, 19, -1, 'Intro call, three locations', { nextMeeting: T + 'T10:30' }),
-      deal('D-006', 'Karahi Corner', 'Bilal Chaudhry', 'Jackson Heights, Queens', 'booked', 1, 18, -2, 'Check visit on Friday'),
-      deal('D-007', 'Sumac Street Shawarma', 'Tariq Aziz', 'Astoria, Queens', 'booked', 1, 20, -7, 'Rebook the check visit'),
-      deal('D-008', 'Noor & Nile Bakery', 'Aisha Karim', 'Fordham / Bronx', 'booked', 1, 16, -1, 'Confirm check visit time'),
-      deal('D-009', 'Anatolia Pide Bar', 'Emre Yildiz', 'Astoria, Queens', 'booked', 1, 17, -4, 'Check visit next week'),
-      deal('D-010', 'Lantern Lahore', 'Hamza Qureshi', 'Jackson Heights, Queens', 'graded', 1, 9, -3, 'Grade call, asked how the offer works', { grade: 'C', nextMeeting: T + 'T12:00' }),
-      deal('D-011', 'Cedar Charcoal', 'Rami Khoury', 'Bay Ridge, Brooklyn', 'graded', 1, 12, -8, 'Waiting on supplier invoice', { grade: 'D' }),
-      deal('D-012', 'Twin Bridges Smokehouse', 'Dawud Johnson', 'Harlem / Manhattan', 'graded', 2, 10, -2, 'Review verified page draft', { grade: 'B' }),
-      deal('D-013', 'Atlas Souk Kitchens', 'Samir El Idrissi', 'Astoria, Queens', 'graded', 5, 14, -9, 'Owner wants partner sign-off', { grade: 'C' }),
-      deal('D-014', 'Medina Table Group', 'Fatima Rahman', 'Jackson Heights, Queens', 'trial', 4, 3, -6, 'Wants per-location numbers', { trialEnds: at(3), nextMeeting: T + 'T15:00' }),
-      deal('D-015', 'Khyber Ember Grill', 'Zain Afridi', 'Fordham / Bronx', 'trial', 1, 6, -1, 'Drop off second QR card', { trialEnds: at(6) }),
-      deal('D-016', 'Bosphorus Blue', 'Selin Kaya', 'Astoria, Queens', 'trial', 1, 16, -4, 'Week 2 check-in', { trialEnds: at(16) }),
-      deal('D-017', "Mama Zainab's Kitchen", 'Zainab Osei', 'Harlem / Manhattan', 'trial', 1, 1, -2, 'Decision call', { trialEnds: at(1) }),
-      deal('P-001', 'Olive Branch Deli', 'Khalid Mansour', 'Bay Ridge, Brooklyn', 'paying', 1, null, -12, 'Monthly report review', { nextMeeting: T + 'T16:30' }),
-      deal('P-002', 'Tandoor Lane', 'Sana Mirza', 'Jackson Heights, Queens', 'paying', 1, null, -9, 'Monthly report'),
-      deal('P-003', 'Demo Diner', 'Adam Malik', 'Astoria, Queens', 'paying', 1, null, -15, 'Monthly report')
-    ];
-    function com(id, promise, dealId, due, source) {
-      var d = deals.filter(function (x) { return x.id === dealId; })[0];
-      return { id: id, promise: promise, owedTo: d.contact, dealId: dealId, due: at(due), source: source, link: '', doneOn: '' };
-    }
-    return {
-      sample: true, file: '',
-      deals: deals,
-      commitments: [
-        com('C-001', 'Send grade report with the three fixes', 'D-010', -2, 'Email'),
-        com('C-002', 'Re-send the supplier invoice checklist', 'D-011', -1, 'Call'),
-        com('C-003', 'Send sample monthly report', 'D-005', 0, 'Email'),
-        com('C-004', 'Confirm check visit time', 'D-008', 0, 'Call'),
-        com('C-005', 'Drop off QR card and window sticker', 'D-015', 1, 'Call'),
-        com('C-006', 'Send 30-day report preview', 'D-014', 2, 'Email'),
-        com('C-007', 'Share verified page draft', 'D-012', 3, 'Email'),
-        com('C-008', 'Send this month\'s report', 'P-001', 4, 'Call')
-      ],
-      calls: [
-        { date: at(-3), dealId: 'D-010', link: '', summary: 'Check done in person. Certificate is on the wall but nowhere online, and halal is only mentioned in reviews. Hamza wants to see the grade before deciding. He asked how the first-visit offer works and was told the offer is his to set.' },
-        { date: at(-6), dealId: 'D-014', link: '', summary: 'Week 3 of the trial across four locations. Fatima likes the scan counts at two sites; the other two keep the card behind the register. She wants per-location numbers before committing.' },
-        { date: at(-1), dealId: 'D-005', link: '', summary: 'First call. Three locations in Bay Ridge. Nadia asked what the monthly report shows and wants to see a sample before a visit.' },
-        { date: at(-12), dealId: 'P-001', link: '', summary: 'Monthly check-in. Khalid is happy with the scans and moved the card next to the till. Open to introducing the owner next door.' }
-      ],
-      mail: {
-        'D-010': [
-          { dir: 'RECEIVED', subject: 'Re: Your halal visibility check', snippet: 'Thanks for coming by. When do I get the grade, and what does the card on the counter cost?', ts: Date.now() - 864e5 },
-          { dir: 'SENT', subject: 'Your halal visibility check', snippet: 'Good to meet you today. I will send the grade report with the three fixes this week.', ts: Date.now() - 3 * 864e5 }
-        ],
-        'D-014': [
-          { dir: 'RECEIVED', subject: 'Numbers per location?', snippet: 'Can you split the scans by location before we talk on the 30 days?', ts: Date.now() - 2 * 864e5 }
-        ]
-      }
-    };
+  /* ── Empty pipeline: what the panel shows until a workbook is imported ── */
+  function blank() {
+    return { blank: true, file: '', deals: [], commitments: [], calls: [], mail: {} };
   }
 
   /* ── State ──────────────────────────────────────── */
@@ -132,17 +65,17 @@
     try {
       var raw = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
       if (raw && Array.isArray(raw.deals) && raw.deals.length) {
-        raw.sample = false;
+        raw.blank = false;
         raw.commitments = raw.commitments || [];
         raw.calls = raw.calls || [];
         raw.mail = {};
         return raw;
       }
     } catch (_) {}
-    return sample();
+    return blank();
   }
   function saveData() {
-    if (S.sample) return;
+    if (S.blank) return;
     try {
       localStorage.setItem(DATA_KEY, JSON.stringify({ deals: S.deals, commitments: S.commitments, calls: S.calls, file: S.file }));
     } catch (_) { toast('Could not save in this browser. Export the workbook to keep your changes.'); }
@@ -196,7 +129,7 @@
   }
   function mailFor(d) {
     if (G.token) return (d.email && G.mail[lower(d.email)]) || [];
-    return (S.sample && S.mail && S.mail[d.id]) || [];
+    return [];
   }
   function matchEvent(ev) {
     var emails = (ev.attendees || []).map(function (a) { return lower(a.email); });
@@ -302,15 +235,15 @@
     var h = new Date().getHours();
     var hello = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
     $('greeting').textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + hello + ', ' + SALES_OWNER_NAME;
-    $('src-excel').className = 'src' + (S.sample ? '' : ' on');
-    $('src-excel').lastChild.textContent = S.sample ? 'Excel · sample' : 'Excel · ' + (S.file || 'workbook');
+    $('src-excel').className = 'src' + (S.blank ? '' : ' on');
+    $('src-excel').lastChild.textContent = S.blank ? 'Excel · none yet' : 'Excel · ' + (S.file || 'workbook');
     $('src-gmail').className = 'src' + (G.token ? ' on' : '');
     $('src-cal').className = 'src' + (G.token && G.events ? ' on' : '');
     $('btn-google').textContent = G.busy ? 'Syncing…' : G.token ? 'Refresh Google' : 'Connect Google';
     $('btn-google').disabled = G.busy;
-    $('btn-export').textContent = S.sample ? 'Download Excel template' : 'Export Excel';
+    $('btn-export').textContent = S.blank ? 'Download Excel template' : 'Export Excel';
     var b = '';
-    if (S.sample) b += '<div class="banner"><strong>Sample data.</strong> Fictional restaurants, so you can see the panel working. Download the Excel template, replace the rows with your real pipeline, then import it.</div>';
+    if (S.blank) b += '<div class="banner"><strong>No pipeline yet.</strong> Download the Excel template, add your real deals, then import it.</div>';
     if (G.error) b += '<div class="banner err">' + esc(G.error) + '</div>';
     if (UI.notice) b += '<div class="banner">' + esc(UI.notice) + '</div>';
     $('banners').innerHTML = b;
@@ -510,9 +443,9 @@
       var call = S.calls.filter(function (x) { return x.dealId === c.dealId && safeUrl(x.link); })[0];
       if (call) url = safeUrl(call.link);
     }
-    if (!url && d && d.email && !S.sample) url = gmailSearch(d.email);
+    if (!url && d && d.email) url = gmailSearch(d.email);
     if (url) window.open(url, '_blank', 'noopener,noreferrer');
-    else toast(S.sample ? 'Sample row. With your own workbook this opens the email or call notes.' : 'No source link on this row. Add one in the Link column.');
+    else toast('No source link on this row. Add one in the Link column.');
   }
 
   document.addEventListener('click', function (e) {
@@ -554,9 +487,9 @@
   });
   $('plan-toggle').addEventListener('click', function () { UI.showDone = !UI.showDone; render(); });
   $('btn-reset').addEventListener('click', function () {
-    if (!S.sample && !window.confirm('Remove your imported pipeline from this browser and go back to sample data? Export it first if you want to keep it.')) return;
+    if (!S.blank && !window.confirm('Remove your imported pipeline from this browser? Export it first if you want to keep it.')) return;
     try { localStorage.removeItem(DATA_KEY); } catch (_) {}
-    S = sample(); UI.openMtg = null; UI.notice = ''; render(); toast('Back to sample data.');
+    S = blank(); UI.openMtg = null; UI.notice = ''; render(); toast('Pipeline cleared from this browser.');
   });
 
   /* ── Excel import / export ──────────────────────── */
@@ -662,7 +595,7 @@
       });
       var calls = readSheet(wb, 'Calls').filter(function (c) { return c.summary; });
       calls.forEach(function (c) { c.summary = String(c.summary); c.dealId = String(c.dealId || ''); c.link = safeUrl(c.link); });
-      S = { sample: false, file: file.name, deals: deals, commitments: coms, calls: calls, mail: {} };
+      S = { blank: false, file: file.name, deals: deals, commitments: coms, calls: calls, mail: {} };
       saveData();
       UI.openMtg = null; UI.notice = '';
       render();
@@ -706,7 +639,7 @@
       ];
       var hs = XLSX.utils.aoa_to_sheet(help); hs['!cols'] = [{ wch: 90 }];
       XLSX.utils.book_append_sheet(wb, hs, 'Read me');
-      XLSX.writeFile(wb, S.sample ? 'Rihla-Sales-Pipeline-template.xlsx' : 'Rihla-Sales-Pipeline.xlsx');
+      XLSX.writeFile(wb, S.blank ? 'Rihla-Sales-Pipeline-template.xlsx' : 'Rihla-Sales-Pipeline.xlsx');
     });
   }
   $('btn-import').addEventListener('click', function () { $('file').click(); });
