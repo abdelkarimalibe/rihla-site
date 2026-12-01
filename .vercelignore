@@ -8,3 +8,6 @@ emails/README.md
 
 # Database migrations. A record of what was applied to Supabase, not part of the site.
 supabase
+
+# GitHub Actions workflows. Repo automation, not part of the site.
+.github
