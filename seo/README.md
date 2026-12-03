@@ -32,7 +32,7 @@ These came out of the audits and cannot be done from the repo. Details are in th
 | Priority | What | From |
 |----------|------|------|
 | Critical | Homepage forms: fixed on the branch 2026-11-13. Leads go to the `leads` table in Supabase (created the same day, insert-only for the site). Not live until published; the database checks and one real test claim are still to do. | 01-home |
-| High | QR scans only show in GA4 when the visitor accepts cookies. Count them on the server. | 01-home |
+| Done | QR scans are counted in Supabase from 2026-12-03 (`scans` table), whatever the cookie choice. GA4 `qr_scan` is unchanged. | 01-home |
 | High | Buy a real domain. `rihla-website-self.vercel.app` appears 38 times in 14 files. | 01-home |
 | High | Set up Google Search Console and Bing Webmaster Tools, submit the sitemap. | 01-home |
 | Medium | GA4: mark `list_signup`, `spot_claim` and `sign_up` as key events. Register custom dimensions: `cta`, `area`, `restaurant`, `first_source`, `first_medium`, `first_campaign`, `missing_path`, `came_from`. | 01-home, 07-register, 11-not-found |
@@ -49,6 +49,13 @@ These came out of the audits and cannot be done from the repo. Details are in th
 | Medium | Register form: decide whether it should point to, or require agreement with, the Terms and Privacy Policy. | 07-register |
 | Low | `emails/README.md` still says $79/mo. | 04-privacy |
 | Low | Optional: draw the wordmark as an SVG, host the fonts yourself and preload Manrope (also removes the small jump when fonts load). | 01-home, 02-demo |
+
+## Scan counting (Supabase), added 2026-12-03
+
+- Every `?spot=<slug>` visit saves one row in `scans`: restaurant, time (set by the database), and `qr` or `email`. Nothing about the visitor.
+- Only restaurants listed as active in `spots` are accepted. **When a card is placed:** add its slug to `PLACED_SPOTS` in `index.html` and add a row to `spots` (slug, name, placed_on). When it comes off, set `active` to false; its history stays.
+- At most 30 scans a minute per restaurant. A reload in the same tab is not counted twice.
+- Monthly and Recap numbers: `supabase/queries/scans.sql`, run in the Supabase SQL Editor.
 
 ## Rihla Recap (year-end referral loop), added 2026-12-03
 

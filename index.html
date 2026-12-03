@@ -1164,6 +1164,36 @@
     setTimeout(function () { el.classList.remove('show'); }, 3200);
   }
 
+  /* ── COUNTING A SCAN ─────────────────────────────── */
+  /* Every ?spot= visit, a scan of a restaurant's counter card or a click on a Rihla
+     email link, is saved as one row in the Supabase "scans" table: which restaurant,
+     and card or email. The database adds the time. Nothing about the visitor is sent
+     or stored, so this count does not depend on the cookie banner. The database only
+     accepts restaurants listed as active in its "spots" table (add a row there when a
+     card is placed), and at most 30 scans a minute each. A reload in the same tab is
+     not counted twice. The GA4 qr_scan / email_click event in <head> is unchanged. */
+  (function () {
+    var q = new URLSearchParams(window.location.search);
+    var spot = (q.get('spot') || '').toLowerCase();
+    if (!/^[a-z0-9-]{1,60}$/.test(spot)) return;
+    if (typeof SUPABASE_CONFIGURED === 'undefined' || !SUPABASE_CONFIGURED) return;
+    var key = 'rihla_scan_' + spot;
+    try { if (sessionStorage.getItem(key)) return; } catch (_) { /* storage blocked: count anyway */ }
+    fetch(SUPABASE_URL + '/rest/v1/scans', {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({ spot: spot, source: q.get('utm_medium') === 'email' ? 'email' : 'qr' })
+    }).then(function (res) {
+      if (res.ok) { try { sessionStorage.setItem(key, '1'); } catch (_) {} }
+    }).catch(function () { /* a lost count must never get in the diner's way */ });
+  })();
+
   /* ── RECAP WELCOME CARD (visits through a restaurant's Recap link) ── */
   (function () {
     if (new URLSearchParams(window.location.search).get('utm_source') !== 'recap') return;
@@ -1175,7 +1205,8 @@
      unless that specific store has confirmed. The ?spot= slug is still used
      for the GA4 qr_scan event above, which is analytics only, not public.
      Verified claim only for placed cards (2026-11-12): the card shows only
-     for slugs in PLACED_SPOTS. Add a slug here when its card is placed. */
+     for slugs in PLACED_SPOTS. Add a slug here when its card is placed, and add the
+     same slug as a row in the Supabase "spots" table so its scans are counted. */
   var PLACED_SPOTS = ['mokafe'];
   (function () {
     var spot = new URLSearchParams(window.location.search).get('spot');
