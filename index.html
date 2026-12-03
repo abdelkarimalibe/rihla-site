@@ -1011,6 +1011,8 @@
         row.first_source = u.utm_source || null;
         row.first_medium = u.utm_medium || null;
         row.first_campaign = u.utm_campaign || null;
+        // For a Recap link: the restaurant whose link brought this lead.
+        row.first_content = u.utm_content || null;
       }
     } catch (_) { /* storage unavailable: save the lead without a campaign */ }
     row.page = location.href.split('#')[0].slice(0, 500);

@@ -54,7 +54,7 @@ These came out of the audits and cannot be done from the repo. Details are in th
 
 - Sample: `/recap-demo.html`. One `RECAP` data object per restaurant drives every number. Keep `topPercent: null` until 10 or more restaurants are on Rihla.
 - Each restaurant gets a short link, `rihla.fyi/r/<slug>` (redirect in `vercel.json`). It lands on the homepage tagged `utm_source=recap`, `utm_campaign=recap_2026`, `utm_content=<slug>`, and shows the Recap welcome card. Change `recap_2026` in `vercel.json` each year.
-- Credit: GA4 lead events carry `first_content` (the restaurant's slug). Register `first_content` as a custom dimension. The `leads` table does not store it yet: that needs one new column, waiting on the owner's approval.
+- Credit: GA4 lead events carry `first_content` (the restaurant's slug); register it as a custom dimension. The `leads` table stores it too, in `first_content` (added 2026-12-03).
 - Never name the restaurant on the landing card (rule of 2026-11-02).
 
 ## Rules every page in this pass follows
