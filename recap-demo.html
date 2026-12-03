@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rihla Recap: a halal restaurant's year in numbers — Rihla</title>
+<meta name="description" content="Every December each Rihla restaurant gets a Recap of its year: diners who scanned its card, best day, best hour, and a picture to share. See a sample.">
+<link rel="canonical" href="https://rihla.fyi/recap-demo.html">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#080D1A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rihla">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Rihla Recap: a halal restaurant's year in numbers — Rihla">
+<meta property="og:description" content="Every December each Rihla restaurant gets a Recap of its year: diners who scanned its card, best day, best hour, and a picture to share. See a sample.">
+<meta property="og:url" content="https://rihla.fyi/recap-demo.html">
+<meta property="og:image" content="https://rihla.fyi/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rihla: find halal food in NYC you can actually trust.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rihla Recap: a halal restaurant's year in numbers — Rihla">
+<meta name="twitter:description" content="Every December each Rihla restaurant gets a Recap of its year: diners who scanned its card, best day, best hour, and a picture to share. See a sample.">
+<meta name="twitter:image" content="https://rihla.fyi/og-image.png">
+<meta name="twitter:image:alt" content="Rihla: find halal food in NYC you can actually trust.">
+
+<!-- Structured data: says what this page is and where it sits on the site.
+     Demo Diner is fictional, so it is deliberately NOT described as a restaurant here. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://rihla.fyi/#website",
+      "url": "https://rihla.fyi/",
+      "name": "Rihla",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://rihla.fyi/recap-demo.html#webpage",
+      "url": "https://rihla.fyi/recap-demo.html",
+      "name": "Rihla Recap: a halal restaurant's year in numbers — Rihla",
+      "description": "Every December each Rihla restaurant gets a Recap of its year: diners who scanned its card, best day, best hour, and a picture to share. See a sample.",
+      "inLanguage": "en-US",
+      "isPartOf": { "@id": "https://rihla.fyi/#website" },
+      "about": { "@id": "https://rihla.fyi/#organization" },
+      "breadcrumb": { "@id": "https://rihla.fyi/recap-demo.html#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://rihla.fyi/recap-demo.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Rihla", "item": "https://rihla.fyi/" },
+        { "@type": "ListItem", "position": 2, "name": "Sample Rihla Recap" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Same font request as the homepage, so a visitor arriving from there already has it cached. -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #080D1A; --gold: #C8943C; --gold-light: #E8B85C;
+    --ivory: #F5EDD6; --steel: #8A9BB0; --line: rgba(200,148,60,.18);
+  }
+  body { background: var(--navy); color: var(--ivory); font-family: 'Manrope', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  :focus-visible { outline: 3px solid var(--gold-light); outline-offset: 2px; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; border-bottom: 1px solid var(--line); }
+  nav a { text-decoration: none; }
+  .nav-arabic { font-family: 'Amiri', serif; font-size: 24px; font-weight: 700; color: var(--ivory); direction: rtl; }
+  .nav-en { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .nav-back { display: inline-block; padding: 12px 0; font-size: 13px; font-weight: 600; color: var(--steel); }
+  .nav-back:hover { color: var(--gold); }
+
+  .intro { max-width: 560px; margin: 0 auto; padding: 56px 24px 28px; text-align: center; }
+  .demo-badge { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--navy); background: var(--gold); padding: 7px 14px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: clamp(26px, 5.5vw, 36px); font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+  .intro p { font-size: 15px; line-height: 1.7; color: var(--steel); }
+
+  /* ── THE RECAP ─────────────────────────────────────
+     Without JavaScript the slides stack as cards, so every number stays readable.
+     With JavaScript the frame becomes a tap-through story (class "story"). */
+  .recap-wrap { padding: 0 16px 24px; }
+  .recap { position: relative; max-width: 420px; margin: 0 auto; }
+  .slide {
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    min-height: 460px; margin-bottom: 16px; padding: 56px 28px 64px;
+    border: 1px solid rgba(200,148,60,.35); border-radius: 22px;
+    background: radial-gradient(120% 80% at 50% 0%, rgba(200,148,60,.22), transparent 60%), #0B1222;
+  }
+  .slide:nth-of-type(2) { background: radial-gradient(110% 80% at 0% 100%, rgba(200,148,60,.24), transparent 60%), #0B1222; }
+  .slide:nth-of-type(3) { background: radial-gradient(110% 80% at 100% 0%, rgba(232,184,92,.22), transparent 60%), #0B1222; }
+  .slide:nth-of-type(4) { background: radial-gradient(120% 90% at 50% 100%, rgba(200,148,60,.26), transparent 62%), #0B1222; }
+  .slide:nth-of-type(5) { background: radial-gradient(110% 70% at 0% 0%, rgba(232,184,92,.18), transparent 60%), #0B1222; }
+  .slide:nth-of-type(6) { background: radial-gradient(130% 90% at 100% 100%, rgba(200,148,60,.28), transparent 60%), #0B1222; }
+  .slide:nth-of-type(7) { background: radial-gradient(120% 80% at 50% 50%, rgba(200,148,60,.18), transparent 65%), #0B1222; }
+  .slide .slide-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .slide .slide-big { font-size: clamp(64px, 20vw, 92px); font-weight: 700; line-height: 1; color: var(--gold-light); letter-spacing: -.02em; margin-bottom: 14px; }
+  .slide .slide-big.word { font-size: clamp(48px, 15vw, 70px); }
+  .slide h2 { font-size: 24px; font-weight: 700; line-height: 1.3; color: var(--ivory); margin-bottom: 12px; }
+  .slide p { font-size: 15px; line-height: 1.65; color: var(--steel); }
+  .slide .slide-wordmark { font-family: 'Amiri', serif; font-weight: 700; font-size: 96px; line-height: 1.1; direction: rtl; text-align: left; color: var(--ivory); margin-bottom: 18px; }
+  .slide .slide-mark { font-family: 'Amiri', serif; font-weight: 700; font-size: 120px; line-height: .9; color: var(--gold); margin-bottom: 14px; }
+  .slide .slide-hint { margin-top: 26px; font-size: 13px; font-weight: 600; color: var(--gold-light); }
+  .slide .slide-note { margin-top: 18px; font-size: 12px !important; line-height: 1.6; opacity: .85; }
+  .slide .sample-chip {
+    position: absolute; left: 28px; bottom: 22px;
+    font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--steel); opacity: .8;
+  }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin: 4px 0 10px; }
+  .bars span { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(to top, rgba(200,148,60,.55), var(--gold-light)); min-height: 6px; }
+  .bars-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--steel); margin-bottom: 22px; }
+  .recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 22px; }
+  .recap-grid div { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px; text-align: center; }
+  .recap-grid strong { display: block; font-size: 24px; color: var(--gold-light); line-height: 1.15; }
+  .recap-grid span { font-size: 12px; color: var(--steel); }
+  .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--gold); color: var(--navy); font-family: inherit; font-size: 15px; font-weight: 700; padding: 15px 22px; border: none; border-radius: 10px; cursor: pointer; text-decoration: none; }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-primary:disabled { opacity: .6; cursor: default; }
+  .slide .share-help { margin: 10px 0 18px; font-size: 13px !important; text-align: center; }
+  .slide-links { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .slide-links a { display: inline-block; padding: 7px 0; font-size: 13px; font-weight: 600; color: var(--gold-light); text-decoration: none; }
+
+  .progress, .tap, .story-controls { display: none; }
+
+  /* story mode */
+  .recap.story { height: min(740px, calc(100svh - 150px)); min-height: 520px; }
+  .recap.story .slide {
+    position: absolute; inset: 0; margin: 0; min-height: 0;
+    opacity: 0; visibility: hidden; transform: scale(.985);
+    transition: opacity .35s ease, transform .35s ease, visibility .35s;
+  }
+  .recap.story .slide.active { opacity: 1; visibility: visible; transform: none; }
+  .recap.story .progress { display: flex; position: absolute; top: 14px; left: 18px; right: 18px; gap: 4px; z-index: 6; }
+  .progress span { flex: 1; height: 3px; border-radius: 2px; background: rgba(245,237,214,.22); }
+  .progress span.done { background: var(--gold-light); }
+  .recap.story .tap { display: block; position: absolute; top: 0; bottom: 0; z-index: 4; background: transparent; border: 0; cursor: pointer; }
+  .tap-prev { left: 0; width: 34%; }
+  .tap-next { right: 0; width: 66%; }
+  .recap.story .tap:focus-visible { outline-offset: -4px; }
+  /* links and buttons inside a slide sit above the tap zones */
+  .slide a, .slide button { position: relative; z-index: 5; }
+  .story-controls.on { display: flex; justify-content: space-between; align-items: center; max-width: 420px; margin: 14px auto 0; }
+  .story-controls button { background: transparent; border: 1px solid var(--line); color: var(--ivory); font-family: inherit; font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+  .story-controls button:disabled { opacity: .35; cursor: default; }
+  .story-controls span { font-size: 12px; color: var(--steel); }
+
+  .below { max-width: 560px; margin: 0 auto; padding: 36px 24px 72px; }
+  .below h2 { font-size: 19px; font-weight: 700; margin-bottom: 12px; }
+  .below p, .below li { font-size: 14px; line-height: 1.7; color: var(--steel); }
+  .below ul { padding-left: 20px; margin-bottom: 14px; }
+  .below a { color: var(--gold-light); font-weight: 600; text-decoration: none; }
+
+  footer { border-top: 1px solid var(--line); padding: 16px 28px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  footer p, footer a { font-size: 12px; color: var(--steel); text-decoration: none; }
+  footer a { display: inline-block; padding: 6px 0; }
+  footer a:hover { color: var(--gold); }
+  @media (max-width: 480px) { nav { padding: 14px 18px; } .intro { padding-top: 40px; } }
+  @media (prefers-reduced-motion: reduce) { .recap.story .slide { transition: none; transform: none; } }
+</style>
+<!-- Google tag (gtag.js). Same tag and consent settings as the homepage. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1235J90MCS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('consent', 'default', { 'analytics_storage': 'denied', 'ad_storage': 'denied', 'ad_user_data': 'denied', 'ad_personalization': 'denied' });
+  try {
+    if (localStorage.getItem('rihla_consent') === 'granted') {
+      gtag('consent', 'update', { 'analytics_storage': 'granted' });
+    }
+  } catch (_) {}
+
+  // The page address goes to Analytics without anything after "#".
+  gtag('config', 'G-1235J90MCS', { page_location: location.href.split('#')[0] });
+</script>
+</head>
+<body>
+<nav>
+  <a href="/">
+    <span class="nav-arabic" lang="ar">ر</span>
+    <span class="nav-en">Rihla</span>
+  </a>
+  <a class="nav-back" href="/" data-cta="nav_home">Back to Rihla</a>
+</nav>
+
+<main>
+  <div class="intro">
+    <span class="demo-badge">Demo — sample data only</span>
+    <h1>Your year on Rihla, in one story.</h1>
+    <p>Every December, each Rihla restaurant gets a Recap of its year: how many diners scanned its card, its busiest day and hour, and a picture to share with its customers. Tap through a sample for the fictional Demo Diner.</p>
+  </div>
+
+  <!-- data-nosnippet: every number below is made up, so search engines must not
+       quote it in results as if it were a real restaurant's. -->
+  <div class="recap-wrap" data-nosnippet>
+    <div class="recap" id="recap" aria-roledescription="story">
+      <div class="progress" aria-hidden="true"></div>
+      <button class="tap tap-prev" type="button" aria-label="Previous"></button>
+      <button class="tap tap-next" type="button" aria-label="Next"></button>
+
+      <section class="slide" aria-label="Introduction">
+        <p class="slide-eyebrow">Rihla Recap · <span data-r="year">2026</span></p>
+        <p class="slide-wordmark" lang="ar">رحلة</p>
+        <h2><span data-r="restaurant">Demo Diner</span>, here is your <span data-r="year">2026</span> on Rihla.</h2>
+        <p>Rihla means journey. Yours started on <span data-r="joined">October 12</span>.</p>
+        <p class="slide-hint">Tap to start →</p>
+        <p class="sample-chip">Sample data</p>
+      </section>
+
+      <section class="slide" aria-label="Scans">
+        <p class="slide-eyebrow">Scans</p>
+        <p class="slide-big" data-r="total">166</p>
+        <h2>diners scanned your Rihla card.</h2>
+        <p>From your first scan on <span data-r="firstScan">October 14</span> to <span data-r="periodEnd">November 29</span>.</p>
+        <p class="sample-chip">Sample data</p>
+      </section>
+
+      <section class="slide" aria-label="Busiest day">
+        <p class="slide-eyebrow">Your day</p>
+        <p class="slide-big word" data-r="busiestDay">Saturday</p>
+        <h2>was your busiest day.</h2>
+        <p><span data-r="busiestDayShare">1 in 4</span> of your scans came on a <span data-r="busiestDay">Saturday</span>.</p>
+        <p class="sample-chip">Sample data</p>
+      </section>
+
+      <section class="slide" aria-label="Busiest hour">
+        <p class="slide-eyebrow">Your hour</p>
+        <p class="slide-big word" data-r="busiestHour">7–8 pm</p>
+        <h2>was your busiest hour.</h2>
+        <p>Right when diners were deciding where to eat, they found you.</p>
+        <p class="sample-chip">Sample data</p>
+      </section>
+
+      <section class="slide" aria-label="Growth">
+        <p class="slide-eyebrow">Week by week</p>
+        <div class="bars" aria-hidden="true"></div>
+        <div class="bars-axis" aria-hidden="true"><span data-r="firstWeekLabel">Oct 12</span><span data-r="lastWeekLabel">Nov 23</span></div>
+        <p class="slide-big" data-r="growth">5×</p>
+        <h2>from your first week to your best.</h2>
+        <p><span data-r="firstWeek">9</span> scans in your first week. <span data-r="bestWeek">45</span> in your best.</p>
+        <p class="sample-chip">Sample data</p>
+      </section>
+
+      <section class="slide" aria-label="Compared with other restaurants" data-slide="rank">
+        <p class="slide-eyebrow">Among Rihla restaurants</p>
+        <p class="slide-big word">Top <span data-r="topPercent">20</span>%</p>
+        <h2>for scans this year.</h2>
+        <p>More diners found you through Rihla than found most restaurants on it.</p>
+        <p class="slide-note">Comparisons appear only once 10 or more restaurants are on Rihla.</p>
+        <p class="sample-chip">Sample data</p>
+      </section>
+
+      <section class="slide" aria-label="Verification">
+        <p class="slide-eyebrow">Trust</p>
+        <p class="slide-mark" lang="ar">ر</p>
+        <h2>Verified since <span data-r="checked">October 12, 2026</span>.</h2>
+        <p><span data-r="tier">Hand-Checked</span>. Your check is good until <span data-r="expires">October 12, 2027</span>.</p>
+        <p class="sample-chip">Sample data</p>
+      </section>
+
+      <section class="slide" aria-label="Your year, to share">
+        <p class="slide-eyebrow"><span data-r="restaurant">Demo Diner</span> · <span data-r="year">2026</span></p>
+        <h2>Your year on Rihla.</h2>
+        <div class="recap-grid">
+          <div><strong data-r="total">166</strong> <span>diners scanned</span></div>
+          <div><strong data-r="busiestDay">Saturday</strong> <span>busiest day</span></div>
+          <div><strong data-r="busiestHour">7–8 pm</strong> <span>busiest hour</span></div>
+          <div><strong data-r="growth">5×</strong> <span>first week to best</span></div>
+        </div>
+        <button class="btn-primary" type="button" id="share-btn" data-cta="recap_share">Share your year</button>
+        <p class="share-help">Post it to your story and thank the diners who found you.</p>
+        <div class="slide-links">
+          <a href="/#owner" data-cta="recap_claim">Claim your spot →</a>
+          <a href="/demo.html" data-cta="recap_demo_report">See the monthly report demo →</a>
+        </div>
+      </section>
+    </div>
+    <div class="story-controls" id="story-controls">
+      <button type="button" id="ctl-prev">← Back</button>
+      <span id="ctl-pos" aria-live="polite">1 of 8</span>
+      <button type="button" id="ctl-next">Next →</button>
+    </div>
+  </div>
+
+  <div class="below">
+    <h2>Where the numbers come from</h2>
+    <ul>
+      <li>Scans are counted each time a diner scans your Rihla card. The day and hour come from when the scan happened.</li>
+      <li>Comparisons with other restaurants appear only once 10 or more restaurants are on Rihla, so no restaurant can be picked out.</li>
+      <li>Diners stay anonymous. A Recap never names or counts individual people.</li>
+    </ul>
+    <p><a href="/#owner" data-cta="recap_claim_below">Claim your spot →</a></p>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 Rihla &nbsp;·&nbsp; <a href="mailto:hello@rihla.fyi" data-cta="footer_email">hello@rihla.fyi</a></p>
+  <p>
+    <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp;
+    <a href="/terms.html">Terms</a> &nbsp;·&nbsp;
+    <a href="https://www.instagram.com/rihla.fyi" target="_blank" rel="noopener" data-cta="footer_instagram">@rihla.fyi on Instagram</a>
+  </p>
+</footer>
+
+<script src="/site.js" defer></script>
+<script>
+(function () {
+  /* ── THE DATA ────────────────────────────────────────
+     One restaurant's year. For a real Recap, replace this object and nothing else.
+     weeks: scans per week, Monday to Sunday, from the first week on Rihla.
+     topPercent: null hides the comparison slide. Keep it null until 10 or more
+     restaurants are on Rihla. sample: true stamps "Sample data" on the picture. */
+  var RECAP = {
+    sample: true,
+    restaurant: 'Demo Diner',
+    area: 'Astoria, Queens',
+    year: 2026,
+    joined: 'October 12',
+    firstScan: 'October 14',
+    periodEnd: 'November 29',
+    weeks: [9, 13, 16, 18, 27, 38, 45],
+    firstWeekLabel: 'Oct 12',
+    lastWeekLabel: 'Nov 23',
+    busiestDay: 'Saturday',
+    busiestDayShare: '1 in 4',
+    busiestHour: '7–8 pm',
+    topPercent: 20,
+    tier: 'Hand-Checked',
+    checked: 'October 12, 2026',
+    expires: 'October 12, 2027'
+  };
+  var total = RECAP.weeks.reduce(function (a, b) { return a + b; }, 0);
+  var best = Math.max.apply(null, RECAP.weeks);
+  var values = {
+    total: total.toLocaleString('en-US'),
+    growth: Math.round(best / RECAP.weeks[0]) + '×',
+    firstWeek: String(RECAP.weeks[0]),
+    bestWeek: String(best)
+  };
+  ['restaurant', 'year', 'joined', 'firstScan', 'periodEnd', 'busiestDay', 'busiestDayShare', 'busiestHour',
+   'topPercent', 'tier', 'checked', 'expires', 'firstWeekLabel', 'lastWeekLabel'].forEach(function (k) { values[k] = String(RECAP[k]); });
+  document.querySelectorAll('[data-r]').forEach(function (el) {
+    var k = el.getAttribute('data-r');
+    if (values[k] != null) el.textContent = values[k];
+  });
+  var bars = document.querySelector('.bars');
+  RECAP.weeks.forEach(function (n) {
+    var b = document.createElement('span');
+    b.style.height = Math.max(5, Math.round((n / best) * 100)) + '%';
+    bars.appendChild(b);
+  });
+  if (RECAP.topPercent == null) {
+    var rank = document.querySelector('[data-slide="rank"]');
+    rank.parentNode.removeChild(rank);
+  }
+
+  /* ── STORY MODE ───────────────────────────────────── */
+  var recap = document.getElementById('recap');
+  var slides = Array.prototype.slice.call(recap.querySelectorAll('.slide'));
+  var progress = recap.querySelector('.progress');
+  var ctlPrev = document.getElementById('ctl-prev');
+  var ctlNext = document.getElementById('ctl-next');
+  var ctlPos = document.getElementById('ctl-pos');
+  var current = 0;
+  var completed = false;
+  slides.forEach(function () { progress.appendChild(document.createElement('span')); });
+  recap.classList.add('story');
+  document.getElementById('story-controls').classList.add('on');
+
+  function show(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, n) {
+      s.classList.toggle('active', n === current);
+      s.setAttribute('aria-hidden', n === current ? 'false' : 'true');
+    });
+    Array.prototype.forEach.call(progress.children, function (p, n) { p.classList.toggle('done', n <= current); });
+    ctlPrev.disabled = current === 0;
+    ctlNext.disabled = current === slides.length - 1;
+    ctlPos.textContent = (current + 1) + ' of ' + slides.length;
+    if (current === slides.length - 1 && !completed) {
+      completed = true;
+      if (typeof gtag === 'function') gtag('event', 'recap_complete', { sample: RECAP.sample });
+    }
+  }
+  recap.querySelector('.tap-prev').addEventListener('click', function () { show(current - 1); });
+  recap.querySelector('.tap-next').addEventListener('click', function () { show(current + 1); });
+  ctlPrev.addEventListener('click', function () { show(current - 1); });
+  ctlNext.addEventListener('click', function () { show(current + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  var startX = null;
+  recap.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  recap.addEventListener('touchend', function (e) {
+    if (startX == null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+  show(0);
+
+  /* ── THE PICTURE TO SHARE ─────────────────────────────
+     1080 × 1920, the size of an Instagram story. Drawn in the browser: nothing is uploaded. */
+  function makeImage() {
+    var fonts = document.fonts ? Promise.all([
+      document.fonts.load('700 230px Amiri', 'رحلة'),
+      document.fonts.load('700 120px Manrope'),
+      document.fonts.load('600 40px Manrope'),
+      document.fonts.load('400 40px Manrope')
+    ]).catch(function () {}) : Promise.resolve();
+    return fonts.then(function () {
+      var W = 1080, H = 1920;
+      var c = document.createElement('canvas'); c.width = W; c.height = H;
+      var x = c.getContext('2d');
+      x.fillStyle = '#080D1A'; x.fillRect(0, 0, W, H);
+      var g = x.createRadialGradient(W / 2, 260, 40, W / 2, 260, 900);
+      g.addColorStop(0, 'rgba(200,148,60,0.30)'); g.addColorStop(1, 'rgba(200,148,60,0)');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.strokeStyle = 'rgba(200,148,60,0.55)'; x.lineWidth = 3;
+      roundRect(x, 48, 48, W - 96, H - 96, 40); x.stroke();
+      x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      x.fillStyle = '#C8943C'; x.font = '700 34px Manrope, sans-serif';
+      spaced(x, 'RIHLA RECAP  ·  ' + RECAP.year, W / 2, 170, 8);
+      x.fillStyle = '#F5EDD6'; x.font = '700 230px Amiri, serif';
+      x.fillText('رحلة', W / 2, 470);
+      x.font = '700 76px Manrope, sans-serif';
+      x.fillText(RECAP.restaurant, W / 2, 640);
+      x.fillStyle = '#8A9BB0'; x.font = '400 40px Manrope, sans-serif';
+      x.fillText(RECAP.area, W / 2, 705);
+      var rows = [
+        [values.total, 'diners found us through Rihla'],
+        [RECAP.busiestDay, 'our busiest day'],
+        [RECAP.busiestHour, 'our busiest hour'],
+        [values.growth, 'from our first week to our best']
+      ];
+      rows.forEach(function (r, i) {
+        var y = 900 + i * 210;
+        x.fillStyle = '#E8B85C'; x.font = '700 120px Manrope, sans-serif';
+        x.fillText(r[0], W / 2, y);
+        x.fillStyle = '#F5EDD6'; x.font = '600 40px Manrope, sans-serif';
+        x.fillText(r[1], W / 2, y + 62);
+      });
+      x.fillStyle = '#F5EDD6'; x.font = '600 42px Manrope, sans-serif';
+      x.fillText('Thank you for finding us.', W / 2, 1720);
+      x.fillStyle = '#C8943C'; x.font = '700 32px Manrope, sans-serif';
+      spaced(x, 'VERIFIED HALAL ON RIHLA  ·  RIHLA.FYI', W / 2, 1790, 4);
+      if (RECAP.sample) {
+        x.save(); x.translate(W / 2, H / 2); x.rotate(-Math.PI / 7);
+        x.fillStyle = 'rgba(245,237,214,0.07)'; x.font = '700 210px Manrope, sans-serif';
+        x.fillText('SAMPLE', 0, 70); x.restore();
+        x.fillStyle = '#C8943C'; roundRect(x, W / 2 - 170, 210, 340, 64, 32); x.fill();
+        x.fillStyle = '#080D1A'; x.font = '700 28px Manrope, sans-serif';
+        spaced(x, 'SAMPLE DATA', W / 2, 252, 5);
+      }
+      return new Promise(function (resolve) { c.toBlob(resolve, 'image/png'); });
+    });
+  }
+  function roundRect(x, l, t, w, h, r) {
+    x.beginPath(); x.moveTo(l + r, t); x.arcTo(l + w, t, l + w, t + h, r); x.arcTo(l + w, t + h, l, t + h, r);
+    x.arcTo(l, t + h, l, t, r); x.arcTo(l, t, l + w, t, r); x.closePath();
+  }
+  function spaced(x, text, cx, y, gap) {
+    if ('letterSpacing' in x) { x.letterSpacing = gap + 'px'; x.fillText(text, cx + gap / 2, y); x.letterSpacing = '0px'; return; }
+    x.fillText(text, cx, y);
+  }
+  var shareBtn = document.getElementById('share-btn');
+  var fileName = 'rihla-recap-' + RECAP.year + (RECAP.sample ? '-sample' : '') + '.png';
+  shareBtn.addEventListener('click', function () {
+    shareBtn.disabled = true;
+    makeImage().then(function (blob) {
+      var file = null;
+      try { file = new File([blob], fileName, { type: 'image/png' }); } catch (_) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        return navigator.share({ files: [file], title: 'Our ' + RECAP.year + ' on Rihla' })
+          .then(function () { track('share'); })
+          .catch(function (e) { if (!e || e.name !== 'AbortError') { download(blob); track('download'); } });
+      }
+      download(blob); track('download');
+    }).catch(function () {}).then(function () { shareBtn.disabled = false; });
+  });
+  function download(blob) {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = fileName;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+  function track(method) {
+    if (typeof gtag === 'function') gtag('event', 'recap_share', { method: method, sample: RECAP.sample });
+  }
+})();
+</script>
+</body>
+</html>
