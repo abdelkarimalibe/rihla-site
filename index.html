@@ -567,6 +567,7 @@
     border-radius: 16px;
   }
   .spot-card.show { display: block; }
+  .spot-card.show + .spot-card.show { margin-top: 16px; }
   .spot-eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     font-size: 11px; font-weight: 700;
@@ -671,6 +672,20 @@
   <p class="spot-eyebrow">✓ Rihla-verified halal spot</p>
   <p class="spot-headline">You're at a Rihla-verified halal spot.</p>
   <p class="spot-note">No app needed — just show this screen to your server.</p>
+</section>
+
+<!-- Shown to people who arrive through a restaurant's Recap link (rihla.fyi/r/<slug>,
+     which redirects here with utm_source=recap). Generic on purpose: by the 2026-11-02
+     rule no store is named without its confirmation. One card speaks to both audiences
+     a shared Recap reaches: diners, and other restaurant owners. -->
+<section class="spot-card recap-card" id="recap-card" data-nosnippet>
+  <p class="spot-eyebrow">Rihla Recap</p>
+  <p class="spot-headline">A halal restaurant you know shared its year on Rihla.</p>
+  <p class="spot-sub">Rihla verifies halal restaurants in New York and shows how each one was checked. Own a restaurant? Yours gets a Recap like it every December.</p>
+  <div class="spot-actions">
+    <a class="btn-secondary" href="#traveller-form" data-cta="recap_landing_list">Get the free NYC list</a>
+    <a class="btn-primary" href="#owner" data-cta="recap_landing_claim">Claim your spot →</a>
+  </div>
 </section>
 
 <!-- ══ DOOR 1: TRAVELLERS ══════════════════════════════ -->
@@ -966,7 +981,9 @@
       return {
         first_source: u.utm_source || '(none)',
         first_medium: u.utm_medium || '(none)',
-        first_campaign: u.utm_campaign || '(none)'
+        first_campaign: u.utm_campaign || '(none)',
+        // For a Recap link this is the restaurant that shared it (rihla.fyi/r/<slug>).
+        first_content: u.utm_content || '(none)'
       };
     } catch (_) { return {}; }
   }
@@ -1144,6 +1161,12 @@
     el.classList.add('show');
     setTimeout(function () { el.classList.remove('show'); }, 3200);
   }
+
+  /* ── RECAP WELCOME CARD (visits through a restaurant's Recap link) ── */
+  (function () {
+    if (new URLSearchParams(window.location.search).get('utm_source') !== 'recap') return;
+    document.getElementById('recap-card').classList.add('show');
+  })();
 
   /* ── SPOT WELCOME CARD (?spot= visits from QR counter cards) ── */
   /* Generic by rule (2026-11-02): no store name, number or location is shown

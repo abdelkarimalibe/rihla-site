@@ -39,7 +39,8 @@
       return {
         first_source: u.utm_source || '(none)',
         first_medium: u.utm_medium || '(none)',
-        first_campaign: u.utm_campaign || '(none)'
+        first_campaign: u.utm_campaign || '(none)',
+        first_content: u.utm_content || '(none)'
       };
     } catch (err) { return {}; }
   };

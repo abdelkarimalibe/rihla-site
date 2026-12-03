@@ -1,1 +1,10 @@
-{}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/r/:slug([a-z0-9-]{1,60})",
+      "destination": "/?utm_source=recap&utm_medium=social&utm_campaign=recap_2026&utm_content=:slug",
+      "permanent": false
+    }
+  ]
+}

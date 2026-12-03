@@ -50,6 +50,13 @@ These came out of the audits and cannot be done from the repo. Details are in th
 | Low | `emails/README.md` still says $79/mo. | 04-privacy |
 | Low | Optional: draw the wordmark as an SVG, host the fonts yourself and preload Manrope (also removes the small jump when fonts load). | 01-home, 02-demo |
 
+## Rihla Recap (year-end referral loop), added 2026-12-03
+
+- Sample: `/recap-demo.html`. One `RECAP` data object per restaurant drives every number. Keep `topPercent: null` until 10 or more restaurants are on Rihla.
+- Each restaurant gets a short link, `rihla.fyi/r/<slug>` (redirect in `vercel.json`). It lands on the homepage tagged `utm_source=recap`, `utm_campaign=recap_2026`, `utm_content=<slug>`, and shows the Recap welcome card. Change `recap_2026` in `vercel.json` each year.
+- Credit: GA4 lead events carry `first_content` (the restaurant's slug). Register `first_content` as a custom dimension. The `leads` table does not store it yet: that needs one new column, waiting on the owner's approval.
+- Never name the restaurant on the landing card (rule of 2026-11-02).
+
 ## Rules every page in this pass follows
 
 Copy

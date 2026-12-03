@@ -121,14 +121,17 @@
   .bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin: 4px 0 10px; }
   .bars span { flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(to top, rgba(200,148,60,.55), var(--gold-light)); min-height: 6px; }
   .bars-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--steel); margin-bottom: 22px; }
-  .recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 22px; }
+  .recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 16px; }
   .recap-grid div { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px; text-align: center; }
   .recap-grid strong { display: block; font-size: 24px; color: var(--gold-light); line-height: 1.15; }
   .recap-grid span { font-size: 12px; color: var(--steel); }
   .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--gold); color: var(--navy); font-family: inherit; font-size: 15px; font-weight: 700; padding: 15px 22px; border: none; border-radius: 10px; cursor: pointer; text-decoration: none; }
   .btn-primary:hover { background: var(--gold-light); }
   .btn-primary:disabled { opacity: .6; cursor: default; }
-  .slide .share-help { margin: 10px 0 18px; font-size: 13px !important; text-align: center; }
+  .slide .share-help { margin: 10px 0 14px; font-size: 13px !important; line-height: 1.55; text-align: center; }
+  .slide .share-help strong { color: var(--ivory); font-weight: 600; }
+  .btn-ghost { display: block; width: 100%; margin-top: 8px; background: transparent; color: var(--gold-light); font-family: inherit; font-size: 14px; font-weight: 700; padding: 12px 22px; border: 1px solid rgba(200,148,60,.5); border-radius: 10px; cursor: pointer; }
+  .btn-ghost:hover { border-color: var(--gold); }
   .slide-links { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .slide-links a { display: inline-block; padding: 7px 0; font-size: 13px; font-weight: 600; color: var(--gold-light); text-decoration: none; }
 
@@ -281,7 +284,8 @@
           <div><strong data-r="growth">5×</strong> <span>first week to best</span></div>
         </div>
         <button class="btn-primary" type="button" id="share-btn" data-cta="recap_share">Share your year</button>
-        <p class="share-help">Post it to your story and thank the diners who found you.</p>
+        <button class="btn-ghost" type="button" id="copy-link" data-cta="recap_copy_link">Copy your link</button>
+        <p class="share-help">Post it to your story with a link sticker: <strong data-r="link">rihla.fyi/r/demo-diner</strong>. Everyone who comes to Rihla through it is credited to you.</p>
         <div class="slide-links">
           <a href="/#owner" data-cta="recap_claim">Claim your spot →</a>
           <a href="/demo.html" data-cta="recap_demo_report">See the monthly report demo →</a>
@@ -296,6 +300,12 @@
   </div>
 
   <div class="below">
+    <h2>How a Recap brings you customers</h2>
+    <ul>
+      <li>You post your Recap to your story, with your own short link.</li>
+      <li>Diners who tap it find Rihla and the halal spots it has verified. Owners who see it can claim their own spot.</li>
+      <li>Every visit and sign-up that comes through your link is credited to your restaurant.</li>
+    </ul>
     <h2>Where the numbers come from</h2>
     <ul>
       <li>Scans are counted each time a diner scans your Rihla card. The day and hour come from when the scan happened.</li>
@@ -322,9 +332,13 @@
      One restaurant's year. For a real Recap, replace this object and nothing else.
      weeks: scans per week, Monday to Sunday, from the first week on Rihla.
      topPercent: null hides the comparison slide. Keep it null until 10 or more
-     restaurants are on Rihla. sample: true stamps "Sample data" on the picture. */
+     restaurants are on Rihla. sample: true stamps "Sample data" on the picture.
+     slug: the restaurant's short link, rihla.fyi/r/<slug>. vercel.json turns it into a
+     homepage visit tagged utm_content=<slug>, so every visit and sign-up it brings is
+     credited to this restaurant. Lowercase letters, digits and hyphens only. */
   var RECAP = {
     sample: true,
+    slug: 'demo-diner',
     restaurant: 'Demo Diner',
     area: 'Astoria, Queens',
     year: 2026,
@@ -342,6 +356,8 @@
     checked: 'October 12, 2026',
     expires: 'October 12, 2027'
   };
+  var link = 'https://rihla.fyi/r/' + RECAP.slug;
+  var linkShort = 'rihla.fyi/r/' + RECAP.slug;
   var total = RECAP.weeks.reduce(function (a, b) { return a + b; }, 0);
   var best = Math.max.apply(null, RECAP.weeks);
   var values = {
@@ -352,6 +368,7 @@
   };
   ['restaurant', 'year', 'joined', 'firstScan', 'periodEnd', 'busiestDay', 'busiestDayShare', 'busiestHour',
    'topPercent', 'tier', 'checked', 'expires', 'firstWeekLabel', 'lastWeekLabel'].forEach(function (k) { values[k] = String(RECAP[k]); });
+  values.link = linkShort;
   document.querySelectorAll('[data-r]').forEach(function (el) {
     var k = el.getAttribute('data-r');
     if (values[k] != null) el.textContent = values[k];
@@ -456,9 +473,11 @@
         x.fillText(r[1], W / 2, y + 62);
       });
       x.fillStyle = '#F5EDD6'; x.font = '600 42px Manrope, sans-serif';
-      x.fillText('Thank you for finding us.', W / 2, 1720);
-      x.fillStyle = '#C8943C'; x.font = '700 32px Manrope, sans-serif';
-      spaced(x, 'VERIFIED HALAL ON RIHLA  ·  RIHLA.FYI', W / 2, 1790, 4);
+      x.fillText('Thank you for finding us.', W / 2, 1690);
+      x.fillStyle = '#E8B85C'; x.font = '700 44px Manrope, sans-serif';
+      x.fillText(linkShort, W / 2, 1762);
+      x.fillStyle = '#8A9BB0'; x.font = '700 26px Manrope, sans-serif';
+      spaced(x, 'VERIFIED HALAL ON RIHLA', W / 2, 1822, 5);
       if (RECAP.sample) {
         x.save(); x.translate(W / 2, H / 2); x.rotate(-Math.PI / 7);
         x.fillStyle = 'rgba(245,237,214,0.07)'; x.font = '700 210px Manrope, sans-serif';
@@ -486,12 +505,27 @@
       var file = null;
       try { file = new File([blob], fileName, { type: 'image/png' }); } catch (_) {}
       if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        return navigator.share({ files: [file], title: 'Our ' + RECAP.year + ' on Rihla' })
+        return navigator.share({
+          files: [file],
+          title: 'Our ' + RECAP.year + ' on Rihla',
+          text: 'Thank you to the ' + values.total + ' diners who found us through Rihla this year. ' + link
+        })
           .then(function () { track('share'); })
           .catch(function (e) { if (!e || e.name !== 'AbortError') { download(blob); track('download'); } });
       }
       download(blob); track('download');
     }).catch(function () {}).then(function () { shareBtn.disabled = false; });
+  });
+  var copyBtn = document.getElementById('copy-link');
+  copyBtn.addEventListener('click', function () {
+    function done(ok) {
+      copyBtn.textContent = ok ? 'Link copied ✓' : linkShort;
+      setTimeout(function () { copyBtn.textContent = 'Copy your link'; }, 2200);
+      if (ok && typeof gtag === 'function') gtag('event', 'recap_copy_link', { sample: RECAP.sample });
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
+    } else { done(false); }
   });
   function download(blob) {
     var url = URL.createObjectURL(blob);
