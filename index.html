@@ -664,7 +664,7 @@
 <!-- Generic by rule (2026-11-02): no store name, number or location is shown
      unless that specific store has confirmed.
      Verified claim only for placed cards (2026-11-12): the card shows only
-     for slugs in PLACED_SPOTS (currently mokafe). -->
+     for slugs in PLACED_SPOTS (currently none). -->
 <!-- data-nosnippet: this card only shows after a QR scan, so search engines
      must not quote it as the description of the homepage. -->
 <main id="main">
@@ -1207,7 +1207,7 @@
      Verified claim only for placed cards (2026-11-12): the card shows only
      for slugs in PLACED_SPOTS. Add a slug here when its card is placed, and add the
      same slug as a row in the Supabase "spots" table so its scans are counted. */
-  var PLACED_SPOTS = ['mokafe'];
+  var PLACED_SPOTS = []; // MOKAFE's card came off its counter (2026-12-03)
   (function () {
     var spot = new URLSearchParams(window.location.search).get('spot');
     if (!spot || PLACED_SPOTS.indexOf(spot) === -1) return;

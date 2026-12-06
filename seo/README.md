@@ -53,7 +53,7 @@ These came out of the audits and cannot be done from the repo. Details are in th
 ## Scan counting (Supabase), added 2026-12-03
 
 - Every `?spot=<slug>` visit saves one row in `scans`: restaurant, time (set by the database), and `qr` or `email`. Nothing about the visitor.
-- Only restaurants listed as active in `spots` are accepted. **When a card is placed:** add its slug to `PLACED_SPOTS` in `index.html` and add a row to `spots` (slug, name, placed_on). When it comes off, set `active` to false; its history stays.
+- Only restaurants listed as active in `spots` are accepted. As of 2026-12-03 there are none: MOKAFE's card came off and is switched off (`active = false`), and `PLACED_SPOTS` is empty. **When a card is placed:** add its slug to `PLACED_SPOTS` in `index.html` and add a row to `spots` (slug, name, placed_on). When it comes off, set `active` to false; its history stays.
 - At most 30 scans a minute per restaurant. A reload in the same tab is not counted twice.
 - Monthly and Recap numbers: `supabase/queries/scans.sql`, run in the Supabase SQL Editor.
 
