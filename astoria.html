@@ -114,6 +114,21 @@
   .pill-state { background: rgba(138,155,176,0.12); color: #C4CFDC; border: 1px solid rgba(138,155,176,0.40); }
   .pill-hand { background: rgba(120,190,140,0.14); color: #9BD6AC; border: 1px solid rgba(120,190,140,0.45); }
 
+  /* Email sign-up: new Astoria spots */
+  .signup { margin-top: 32px; border: 1px solid rgba(200,148,60,0.35); border-radius: 12px; padding: 22px 20px; background: rgba(200,148,60,0.05); }
+  .signup h2 { margin-top: 0; }
+  .signup-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .signup-row input[type="email"] { flex: 1 1 220px; min-width: 0; background: rgba(245,237,214,0.05); border: 1px solid rgba(200,148,60,0.35); border-radius: 10px; color: #F5EDD6; font-family: 'Manrope', sans-serif; font-size: 15px; padding: 13px 14px; outline: none; }
+  .signup-row input[type="email"]::placeholder { color: #8A9BB0; }
+  .signup-row input[type="email"]:focus { border-color: #E8B85C; }
+  .signup-row input.field-invalid { border-color: #E07A6A; }
+  .signup-row button { border: none; cursor: pointer; font-family: 'Manrope', sans-serif; margin-top: 0; }
+  .signup-row button:disabled { opacity: .6; cursor: default; }
+  .form-error { display: none; font-size: 13px; color: #F0A898; margin: 10px 0 0; }
+  .form-error.show { display: block; }
+  .signup-done { display: none; font-size: 14px; color: #9BD6AC; margin: 4px 0 0; }
+  .hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
   .owner { margin-top: 40px; border: 1px solid rgba(200,148,60,0.35); border-radius: 12px; padding: 22px 20px; }
   .owner h2 { margin-top: 0; }
   .cta { display: inline-block; margin-top: 6px; background: #C8943C; color: #080D1A; font-size: 14px; font-weight: 700; padding: 13px 22px; border-radius: 10px; text-decoration: none; }
@@ -206,6 +221,21 @@
 
   <p class="muted" style="margin-top:18px">Whether alcohol is served, and which meats are zabiha, isn't confirmed yet for these spots. We add both after an in-person visit.</p>
 
+  <section class="signup" id="signup" aria-labelledby="signup-title">
+    <h2 id="signup-title">Get new Astoria spots by email</h2>
+    <p>When Rihla checks a new place in Astoria, you hear first. About twice a month, one spot per email, with who backs up its halal claim. Free, and you can unsubscribe anytime.</p>
+    <form id="astoria-signup" novalidate>
+      <div class="signup-row">
+        <label class="sr-only" for="astoria-email">Your email address</label>
+        <input type="email" id="astoria-email" placeholder="Your email address" autocomplete="email" aria-describedby="astoria-signup-error" required>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="cta">Send me new spots</button>
+      </div>
+      <p class="form-error" id="astoria-signup-error" role="alert"></p>
+      <p class="signup-done" id="astoria-signup-done" role="status">✓ You're on the list. The next Astoria spot comes straight to your inbox.</p>
+    </form>
+  </section>
+
   <h2 id="missing">Why your favorite spot might not be here</h2>
   <p>Many Astoria places that serve halal food aren't on either record above. That doesn't mean they aren't halal. It means we haven't seen proof yet. We add places as we visit them and check their paperwork.</p>
   <p>Something wrong or out of date? Email <a href="mailto:hello@rihla.fyi" data-cta="astoria_correction_email">hello@rihla.fyi</a> and we'll fix it.</p>
@@ -230,6 +260,79 @@
     <a href="https://www.instagram.com/rihla.fyi" target="_blank" rel="noopener" data-cta="footer_instagram">@rihla.fyi on Instagram</a>
   </p>
 </footer>
+<script src="/supabase-config.js"></script>
+<script>
+  /* Email sign-up for new Astoria spots. Saves one row in the Supabase
+     "leads" table (kind diner_list, area Astoria), the same table and
+     public key as the homepage list. That key may only add rows, never read
+     them. Success shows only once the row is really saved. */
+  (function () {
+    var form = document.getElementById('astoria-signup');
+    if (!form) return;
+    var input = document.getElementById('astoria-email');
+    var err = document.getElementById('astoria-signup-error');
+    var done = document.getElementById('astoria-signup-done');
+    var button = form.querySelector('button[type="submit"]');
+
+    function showError(msg) { err.textContent = msg; err.classList.add('show'); }
+
+    function saveLead(row) {
+      if (typeof SUPABASE_CONFIGURED === 'undefined' || !SUPABASE_CONFIGURED) {
+        return Promise.reject(new Error('Supabase is not configured'));
+      }
+      try {
+        var u = JSON.parse(localStorage.getItem('rihla_utm') || 'null');
+        if (u) {
+          row.first_source = u.utm_source || null;
+          row.first_medium = u.utm_medium || null;
+          row.first_campaign = u.utm_campaign || null;
+          row.first_content = u.utm_content || null;
+        }
+      } catch (_) { /* storage unavailable: save without a campaign */ }
+      row.page = location.href.split('#')[0].slice(0, 500);
+      return fetch(SUPABASE_URL + '/rest/v1/leads', {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(row)
+      }).then(function (res) {
+        if (!res.ok) throw new Error('Lead not saved: HTTP ' + res.status);
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (form.querySelector('.hp').value) return;
+      if (form.dataset.submitted) return;
+      var email = input.value.trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        input.classList.add('field-invalid');
+        input.setAttribute('aria-invalid', 'true');
+        showError('Please enter a valid email address.');
+        input.focus();
+        return;
+      }
+      input.classList.remove('field-invalid');
+      input.removeAttribute('aria-invalid');
+      err.classList.remove('show');
+      form.dataset.submitted = '1';
+      button.disabled = true;
+      saveLead({ kind: 'diner_list', email: email, area: 'Astoria' }).then(function () {
+        if (typeof gtag === 'function') gtag('event', 'list_signup', { area: 'Astoria', list_page: 'astoria' });
+        form.querySelector('.signup-row').style.display = 'none';
+        done.style.display = 'block';
+      }).catch(function () {
+        delete form.dataset.submitted;
+        button.disabled = false;
+        showError('That did not go through. Please try again, or email hello@rihla.fyi.');
+      });
+    });
+  })();
+</script>
 <script src="/site.js" defer></script>
 </body>
 </html>
