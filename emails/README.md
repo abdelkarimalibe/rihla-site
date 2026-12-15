@@ -23,3 +23,14 @@ Two Mailchimp templates. One shape: big type, one image or one grade, short copy
 Links carry `utm_source=mailchimp&utm_medium=email`, and the site saves them for first-touch attribution. Diner links use `?spot=<slug>`. These log as `email_click` in GA, not `qr_scan`, so the scan count stays QR-only.
 
 Weekly check: time spent, QR scans, email clicks, paying customers.
+
+## Account emails (Supabase Auth)
+`auth/confirm-signup.html` and `auth/reset-password.html` are copies of what is live in Supabase (Authentication, Emails, Templates). Navy and gold, the ر mark, one outlined gold button. The colours on confirm-signup were your call on 2026-10-29: leave them as they are.
+
+- Confirm signup, subject `Confirm your Rihla account`
+- Reset password, subject `Reset your Rihla password`
+
+1. **Custom SMTP.** Set up: Google Workspace, sent from `hello@rihla.fyi` with sender name `Rihla`. Keep it on. Without it, Supabase only emails addresses on the Supabase team.
+2. **Changing a template.** Edit the file here first, then paste the same HTML into Supabase, so the two stay identical.
+3. **Redirect URL.** `register.html` sends confirmed owners to `/members.html`. Supabase allows it because `https://rihla.fyi/**` is in Authentication, URL Configuration, Redirect URLs. Keep that entry.
+4. After any change, sign up with a fresh address and check the email arrives from Rihla, looks right in Gmail and on an iPhone, and the button opens the Members Area.

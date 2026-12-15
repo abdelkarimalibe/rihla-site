@@ -133,7 +133,12 @@
       var res = await client.auth.signUp({
         email: document.getElementById('email').value.trim(),
         password: document.getElementById('password').value,
-        options: { data: { restaurant_name: document.getElementById('restaurant').value.trim() } }
+        options: {
+          // After confirming their email, the owner lands in the Members Area.
+          // https://rihla.fyi/members.html must be in Supabase's Redirect URLs.
+          emailRedirectTo: window.location.origin + '/members.html',
+          data: { restaurant_name: document.getElementById('restaurant').value.trim() }
+        }
       });
       // Analytics learns only that a registration worked or failed, and which campaign
       // first brought the owner. Never the restaurant name, the email or the password.

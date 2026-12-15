@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Rihla branded confirm-signup email template, DARK variant (navy + gold).
+     Managed via Supabase Management API (PATCH /v1/projects/{ref}/config/auth),
+     NOT the dashboard editor (its Source view does not accept paste on iPhone).
+     Subject: "Confirm your Rihla account".
+     Variables used: {{ .ConfirmationURL }} and {{ .Email }}.
+     Hidden preheader div controls the notification/inbox preview text (plain
+     LTR English) so the RTL ر mark cannot jumble the preview word order.
+     Colours: his call 2026-10-29, leave as-is (Gmail app renders it white/gold;
+     the navy dark-mode armour was reverted and stays parked for later). -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Confirm your Rihla account</title>
+</head>
+<body style="margin:0;padding:0;background-color:#080D1A;font-family:Arial,Helvetica,sans-serif;">
+<div style="display:none;max-height:0px;overflow:hidden;mso-hide:all;" aria-hidden="true">Confirm your Rihla account to open your restaurant&#8217;s Members Area.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#080D1A;">
+<tr><td align="center" style="padding:48px 16px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0">
+<tr><td style="text-align:center;padding:0 0 32px;">
+<span style="font-size:44px;color:#C8943C;">ر</span>
+<div style="font-size:20px;color:#ffffff;letter-spacing:2px;margin-top:8px;">RIHLA</div>
+</td></tr>
+<tr><td style="text-align:center;">
+<h1 style="color:#ffffff;font-size:24px;margin:0 0 16px;">Confirm your email address</h1>
+<p style="color:#9AA3B2;font-size:16px;line-height:1.6;margin:0 0 32px;">You registered for a Rihla Members Area account for your restaurant. Confirm your email to open it.</p>
+<p style="margin:0 0 32px;">
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background-color:transparent;color:#C8943C;font-size:16px;font-weight:bold;padding:14px 36px;border:2px solid #C8943C;border-radius:6px;text-decoration:none;">Confirm email address</a>
+</p>
+<p style="color:#777777;font-size:14px;line-height:1.6;margin:0 0 8px;">If the button does not work, paste this link into your browser:</p>
+<p style="color:#777777;font-size:13px;line-height:1.6;word-break:break-all;margin:0;">{{ .ConfirmationURL }}</p>
+</td></tr>
+<tr><td style="border-top:1px solid #222222;padding:24px 0 0;margin-top:32px;">
+<p style="color:#777777;font-size:13px;line-height:1.6;text-align:center;margin:0;">This email was sent to {{ .Email }} because you registered for a Rihla Members Area account. If you did not sign up, ignore this email and the account will not be activated.</p>
+<p style="color:#777777;font-size:13px;text-align:center;margin:12px 0 0;">Rihla. Verified halal.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>
