@@ -25,11 +25,12 @@ Links carry `utm_source=mailchimp&utm_medium=email`, and the site saves them for
 Weekly check: time spent, QR scans, email clicks, paying customers.
 
 ## Account emails (Supabase Auth)
-`auth/confirm-signup.html` and `auth/reset-password.html`. Same frame, one button, nothing else. They replace Supabase's plain default emails.
+`auth/confirm-signup.html` and `auth/reset-password.html` are copies of what is live in Supabase (Authentication, Emails, Templates). Navy and gold, the ر mark, one outlined gold button. The colours on confirm-signup were your call on 2026-10-29: leave them as they are.
 
-1. **Custom SMTP.** Already set up: Google Workspace, sent from `hello@rihla.fyi` with sender name `Rihla`. Keep it on. Without it, Supabase only emails addresses on the Supabase team.
-2. **Templates.** In Supabase, Authentication, Emails, Templates, paste each file and set its subject:
-   - Confirm signup: `Confirm your Rihla account`
-   - Reset password: `Reset your Rihla password`
-3. **Redirect URL.** In Authentication, URL Configuration, add `https://rihla.fyi/members.html` to Redirect URLs. `register.html` asks for it, so a confirmed owner lands straight in the Members Area. Until it's added, Supabase sends them to the Site URL instead, so sign-up still works.
-4. Sign up with a fresh address and check that the email arrives from Rihla, looks right in Gmail and on an iPhone, and the button opens the Members Area.
+- Confirm signup, subject `Confirm your Rihla account`
+- Reset password, subject `Reset your Rihla password`
+
+1. **Custom SMTP.** Set up: Google Workspace, sent from `hello@rihla.fyi` with sender name `Rihla`. Keep it on. Without it, Supabase only emails addresses on the Supabase team.
+2. **Changing a template.** Edit the file here first, then paste the same HTML into Supabase, so the two stay identical.
+3. **Redirect URL.** `register.html` sends confirmed owners to `/members.html`. Supabase allows it because `https://rihla.fyi/**` is in Authentication, URL Configuration, Redirect URLs. Keep that entry.
+4. After any change, sign up with a fresh address and check the email arrives from Rihla, looks right in Gmail and on an iPhone, and the button opens the Members Area.
