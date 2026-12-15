@@ -1,8 +1,9 @@
 # Supabase's free plan pauses a project after about a week with no activity,
 # which breaks the claim form, signups, login and password resets on
-# rihla.fyi. This calls a one-line function every two days so that never
-# happens. If a run fails, GitHub emails you: open Supabase and check the
-# project is not paused.
+# rihla.fyi. This calls keepalive() once a day, which writes one row in a
+# heartbeat table. (A bare "select 1" every two days was not enough: the
+# project still paused in Dec 2026.) If a run fails, GitHub emails you:
+# open Supabase and check the project is not paused.
 #
 # GitHub turns off scheduled workflows in a repo with no commits for 60 days.
 # If that happens, re-enable it under Actions > Keep Supabase awake.
@@ -11,7 +12,7 @@ name: Keep Supabase awake
 
 on:
   schedule:
-    - cron: "37 14 */2 * *"   # every other day, 14:37 UTC
+    - cron: "37 14 * * *"     # every day, 14:37 UTC
   workflow_dispatch:           # "Run workflow" button for a manual check
 
 permissions:
