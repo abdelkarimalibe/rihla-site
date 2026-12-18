@@ -734,7 +734,7 @@
     We send halal restaurants customers. <br>Free for 30 days.
   </h2>
   <p class="owner-oneliner">
-    Rihla helps halal restaurants get found by Muslim diners, with a verified mark diners trust and a monthly report that proves it.
+    Rihla helps halal restaurants, cafés and bakeries get found by Muslim diners, with a verified mark diners trust and a monthly report that proves it.
   </p>
   <p class="owner-sub">
     No app. No tablet. No contract. One QR code on your counter —
@@ -787,7 +787,7 @@
 
   <div class="proof-row">
     <div class="proof-tile"><h3>1. Claim your spot</h3><span>Fill in the form below. No card, no commitment, 30 days free.</span></div>
-    <div class="proof-tile"><h3>2. Send your documents</h3><span>Your halal certificate and a recent supplier invoice. We check them, then your mark goes live.</span></div>
+    <div class="proof-tile"><h3>2. Send your documents</h3><span>Your halal certificate and a recent supplier invoice. No meat on the menu? No certificate needed: we check your ingredients instead. Then your mark goes live.</span></div>
     <div class="proof-tile"><h3>3. Get found</h3><span>Diners searching and asking AI find your verified page, scan your card, and join your list.</span></div>
   </div>
 
@@ -803,7 +803,7 @@
     <form id="owner-form" novalidate>
       <div class="form-grid">
         <div class="form-field">
-          <label for="restaurant-name">Restaurant name</label>
+          <label for="restaurant-name">Name of your spot</label>
           <input type="text" id="restaurant-name" aria-describedby="owner-error" placeholder="Al-Nour Kitchen" required>
         </div>
         <div class="form-field">
@@ -819,15 +819,44 @@
           <input type="email" id="owner-email" aria-describedby="owner-error" placeholder="ahmed@alnourkitchen.com" autocomplete="email" required>
         </div>
         <div class="form-field form-field-wide">
+          <label for="owner-serves">What do you serve?</label>
+          <select id="owner-serves" aria-describedby="owner-error" required>
+            <option value="" disabled selected>Choose one</option>
+            <option value="meat">Meat on the menu</option>
+            <option value="no_meat">No meat: café, bakery, sweets or desserts</option>
+          </select>
+        </div>
+        <div class="form-field form-field-wide">
           <label for="neighbourhood">Neighbourhood</label>
+          <!-- Areas with the most halal spots, by borough. A new area is just a new
+               <option>: the value is saved as typed in the leads table's "area". -->
           <select id="neighbourhood" aria-describedby="owner-error" required>
             <option value="" disabled selected>Select your area</option>
-            <option>Astoria, Queens</option>
-            <option>Jackson Heights, Queens</option>
-            <option>Bay Ridge, Brooklyn</option>
-            <option>Fordham / Bronx</option>
-            <option>Harlem / Manhattan</option>
-            <option>Other</option>
+            <optgroup label="Queens">
+              <option>Astoria / Long Island City, Queens</option>
+              <option>Jackson Heights, Queens</option>
+              <option>Jamaica / Hillside Ave, Queens</option>
+              <option>Richmond Hill / Ozone Park, Queens</option>
+            </optgroup>
+            <optgroup label="Brooklyn">
+              <option>Bay Ridge, Brooklyn</option>
+              <option>Kensington / Church Ave (Little Bangladesh), Brooklyn</option>
+              <option>Midwood / Coney Island Ave (Little Pakistan), Brooklyn</option>
+              <option>Atlantic Ave / Boerum Hill, Brooklyn</option>
+              <option>City Line / East New York, Brooklyn</option>
+            </optgroup>
+            <optgroup label="Bronx">
+              <option>Morris Park, Bronx</option>
+              <option>Parkchester / Castle Hill, Bronx</option>
+            </optgroup>
+            <optgroup label="Manhattan">
+              <option>Harlem / 116th St, Manhattan</option>
+              <option>Midtown / Murray Hill, Manhattan</option>
+            </optgroup>
+            <optgroup label="Staten Island">
+              <option>Staten Island</option>
+            </optgroup>
+            <option>Somewhere else in NYC</option>
           </select>
         </div>
       </div>
@@ -869,7 +898,7 @@
   <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
     <summary itemprop="name">How does Rihla check that a restaurant is halal?</summary>
     <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-      <p itemprop="text">Every Rihla listing shows how it was checked and when. Hand-Checked means we visited in person. Document-Verified means we reviewed the halal certificate and a recent supplier invoice. Community-Reported means a diner told us, and it is marked unconfirmed. Every check shows its date and expires after 12 months. Owners start by claiming their spot on this page and sending their halal certificate and a recent supplier invoice; we check them, then the mark goes live.</p>
+      <p itemprop="text">Every Rihla listing shows how it was checked and when. Hand-Checked means we visited in person. Document-Verified means we reviewed the halal certificate and a recent supplier invoice. Community-Reported means a diner told us, and it is marked unconfirmed. Cafés, bakeries and dessert shops with no meat on the menu are labeled No meat served: zabiha doesn't apply, so we check for alcohol and ingredients like gelatin instead. Every check shows its date and expires after 12 months. Owners start by claiming their spot on this page and sending their halal certificate and a recent supplier invoice; we check them, then the mark goes live.</p>
     </div>
   </details>
 
@@ -920,7 +949,14 @@
   <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
     <summary itemprop="name">Do you have to visit my restaurant?</summary>
     <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-      <p itemprop="text">Not necessarily. Most restaurants are Document-Verified: you send your halal certificate and a recent supplier invoice, we review them, and the mark goes live. In-person Hand-Checked visits are for the corridor proof, not the default.</p>
+      <p itemprop="text">Not necessarily. Most restaurants are Document-Verified: you send your halal certificate and a recent supplier invoice, we review them, and the mark goes live. With no meat on the menu, you send your menu and photos of the ingredient labels instead. In-person Hand-Checked visits are for the corridor proof, not the default.</p>
+    </div>
+  </details>
+
+  <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+    <summary itemprop="name">We're a café or bakery and don't serve meat. Can we join?</summary>
+    <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+      <p itemprop="text">Yes. Zabiha only applies to meat, so you don't need a meat certificate. We check your menu and ingredients for things like gelatin, lard and alcohol, including alcohol-based flavorings. Your page shows the No meat served label, and whether alcohol is served, so Muslim diners know exactly what they're getting.</p>
     </div>
   </details>
 
@@ -1090,7 +1126,8 @@
       name:       document.getElementById('owner-name').value.trim(),
       phone:      document.getElementById('owner-phone').value.trim(),
       email:      document.getElementById('owner-email').value.trim(),
-      area:       document.getElementById('neighbourhood').value
+      area:       document.getElementById('neighbourhood').value,
+      serves:     document.getElementById('owner-serves').value
     };
     if (this.querySelector('.hp').value) return;
     if (this.dataset.submitted) return;
@@ -1100,6 +1137,7 @@
       ['owner-name', data.name],
       ['owner-phone', data.phone],
       ['owner-email', data.email],
+      ['owner-serves', data.serves],
       ['neighbourhood', data.area]
     ];
     var firstMissing = null;
@@ -1142,9 +1180,10 @@
       contact_name: data.name,
       phone: data.phone,
       email: data.email,
-      area: data.area
+      area: data.area,
+      serves: data.serves
     }).then(function () {
-      trackLead('spot_claim', { area: data.area });
+      trackLead('spot_claim', { area: data.area, serves: data.serves });
       form.style.display = 'none';
       document.getElementById('owner-success').style.display = 'block';
       toast('✓ Spot claimed!');
