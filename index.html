@@ -38,7 +38,7 @@
       "@type": "Organization",
       "@id": "https://rihla.fyi/#organization",
       "name": "Rihla",
-      "alternateName": "رحلة",
+      "alternateName": ["رحلة", "Rihla NYC"],
       "url": "https://rihla.fyi/",
       "logo": {
         "@type": "ImageObject",
@@ -265,6 +265,8 @@
     font-size: 12px; color: var(--steel); opacity: .8;
     text-align: center;
   }
+  .hero-guides { font-size: 13px; color: var(--steel); text-align: center; margin-top: 10px; }
+  .hero-guides a { color: var(--gold); font-weight: 600; }
 
   .success-msg {
     display: none;
@@ -717,6 +719,7 @@
     </div>
     <p class="form-error" id="traveller-error" role="alert">Please enter a valid email address.</p>
     <p class="hero-note">Join New York Muslims getting the list. Free. No spam, ever.</p>
+    <p class="hero-guides">Neighborhood guides: <a href="/astoria.html" data-cta="hero_astoria">Astoria</a> · <a href="/jamaica.html" data-cta="hero_jamaica">Jamaica</a></p>
     <div class="success-msg" id="traveller-success" role="status">
       ✓ You're on the list. We'll send the NYC guide when it's ready.
     </div>
@@ -883,7 +886,7 @@
   <details class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
     <summary itemprop="name">Which parts of New York does Rihla cover?</summary>
     <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-      <p itemprop="text">Rihla is verifying the 50 best halal spots in New York. The pilot is underway in Queens, in Astoria.</p>
+      <p itemprop="text">Rihla is verifying the 50 best halal spots in New York. The pilot is underway in Queens, with neighborhood guides for <a href="/astoria.html" data-cta="faq_astoria">Astoria</a> and <a href="/jamaica.html" data-cta="faq_jamaica">Jamaica</a>.</p>
     </div>
   </details>
 
@@ -948,6 +951,7 @@
   <p>© 2026 Rihla &nbsp;·&nbsp; <a href="mailto:hello@rihla.fyi" data-cta="footer_email">hello@rihla.fyi</a></p>
   <p>
     <a href="/astoria.html" data-cta="footer_astoria">Halal food in Astoria</a> &nbsp;·&nbsp;
+    <a href="/jamaica.html" data-cta="footer_jamaica">Halal food in Jamaica</a> &nbsp;·&nbsp;
     <a href="/privacy.html">Privacy</a> &nbsp;·&nbsp;
     <a href="/terms.html">Terms</a> &nbsp;·&nbsp;
     <a href="https://www.instagram.com/rihla.fyi" target="_blank" rel="noopener" data-cta="footer_instagram">@rihla.fyi on Instagram</a>
