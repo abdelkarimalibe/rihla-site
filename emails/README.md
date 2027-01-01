@@ -34,3 +34,13 @@ Weekly check: time spent, QR scans, email clicks, paying customers.
 2. **Changing a template.** Edit the file here first, then paste the same HTML into Supabase, so the two stay identical.
 3. **Redirect URL.** `register.html` sends confirmed owners to `/members.html`. Supabase allows it because `https://rihla.fyi/**` is in Authentication, URL Configuration, Redirect URLs. Keep that entry.
 4. After any change, sign up with a fresh address and check the email arrives from Rihla, looks right in Gmail and on an iPhone, and the button opens the Members Area.
+
+## Welcome email (list sign-ups)
+Anyone who joins a list (`leads.kind = 'diner_list'`, from the homepage or the Astoria page) gets one welcome email from `hello@rihla.fyi`.
+
+- **Copy:** `supabase/functions/welcome-email/email.ts`. Two versions: Astoria sign-ups, and everyone else (the NYC list). Same navy and gold frame as the account emails.
+- **How it sends:** a database trigger marks the new row `welcome_status = 'queued'` and calls the `welcome-email` Edge Function, which sends through Google Workspace (smtp.gmail.com, port 465).
+- **Secrets** (Supabase, Edge Functions, Secrets): `SMTP_USER` (the Google account) and `SMTP_PASS` (an app password for it, no spaces).
+- **Spam guard:** one welcome per address, at most 40 a day. Rows that signed up before the welcome existed are `before_launch` and never get one.
+- **Check it:** `select email, welcome_status, welcome_at from leads order by created_at desc;` A `failed: …` status says why; the function logs say more.
+- **Stop requests:** people reply "stop". Remove them by hand for now.
